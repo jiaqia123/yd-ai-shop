@@ -1,0 +1,245 @@
+/* 行为分析页：指标卡 + 手写柱状图 + 漏斗 + 热门榜 + 事件明细。
+   密度与变量体系跟看板/经营分析同一套（--brand / --text-3 / --line），不引入新风格。 */
+
+.tk-page {
+  padding: 14px 16px 24px;
+}
+
+/* ===== 顶部 ===== */
+.tk-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.tk-head .anticon {
+  color: var(--brand);
+}
+.tk-sub {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-3);
+}
+.tk-head .tk-stamp {
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+.tk-head .ant-space {
+  margin-left: auto;
+}
+
+/* ===== 四张指标卡 ===== */
+.tk-kpis {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-bottom: 12px;
+}
+@media (max-width: 1100px) {
+  .tk-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.tk-card :where(.ant-card-body) {
+  padding: 13px 16px 12px;
+}
+.tk-k {
+  font-size: 12px;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.tk-v {
+  margin-top: 6px;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.4px;
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+}
+.tk-d {
+  margin-top: 5px;
+  font-size: 12px;
+  color: var(--text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ===== 两栏区块 ===== */
+.tk-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  margin-bottom: 12px;
+}
+@media (max-width: 1100px) {
+  .tk-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.tk-panel :where(.ant-card-head) {
+  min-height: 40px;
+  padding: 0 14px;
+}
+.tk-panel :where(.ant-card-head-title) {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 0;
+}
+.tk-panel :where(.ant-card-body) {
+  padding: 10px 14px 12px;
+}
+
+/* ===== 漏斗（横条） ===== */
+.tk-funnel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 6px 2px 2px;
+}
+.tk-fstep {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: center;
+  font-size: 12px;
+}
+.tk-fname {
+  color: var(--text-2);
+  text-align: right;
+  white-space: nowrap;
+}
+.tk-fbarwrap {
+  height: 22px;
+  background: #f5f6f8;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.tk-fbar {
+  height: 100%;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #ff8f5e, var(--brand));
+  min-width: 0;
+  transition: width 0.4s ease;
+}
+.tk-fnum {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.tk-fnum b {
+  font-size: 14px;
+  color: var(--text-1);
+  margin-right: 6px;
+}
+.tk-fzero {
+  height: 22px;
+  display: flex;
+  align-items: center;
+  color: var(--text-3);
+  font-size: 12px;
+}
+.tk-funnil-note {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--text-3);
+  line-height: 1.6;
+}
+
+/* ===== 热门榜两列 ===== */
+.tk-rank {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 12px;
+}
+@media (max-width: 1100px) {
+  .tk-rank {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.tk-rank :where(.ant-card-body) {
+  padding: 6px 14px 10px;
+}
+.tk-rank-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 0;
+  font-size: 13px;
+  border-bottom: 1px dashed #f0f1f4;
+}
+.tk-rank-item:last-child {
+  border-bottom: 0;
+}
+.tk-rank-no {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  background: #f5f6f8;
+  color: var(--text-3);
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+.tk-rank-item:nth-child(1) .tk-rank-no {
+  background: #fff1e8;
+  color: var(--brand);
+}
+.tk-rank-item:nth-child(2) .tk-rank-no {
+  background: #fdf0d5;
+  color: #d48806;
+}
+.tk-rank-item:nth-child(3) .tk-rank-no {
+  background: #f0f5ff;
+  color: #2f54eb;
+}
+.tk-rank-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tk-rank-pv {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-3);
+  flex: none;
+}
+
+/* ===== 事件明细 ===== */
+.tk-filter {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.tk-filter .ant-select,
+.tk-filter .ant-picker {
+  min-width: 150px;
+}
+.tk-props {
+  max-width: 300px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12px;
+  color: var(--text-2);
+  cursor: default;
+}
+.tk-path {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+.tk-visitor {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+  color: var(--text-3);
+}

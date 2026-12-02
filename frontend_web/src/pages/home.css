@@ -1,0 +1,189 @@
+/* 首页：首屏轮播占满，下面两个横向商品区。
+   分类入口统一挂在导航栏「全部分类」上（WebLayout 的 .nav-all-flyout），
+   hover 才出现；首页自身不再放常驻分类侧栏。 */
+
+.hero {
+  display: flex;
+  align-items: stretch;
+  background: #fff;
+}
+
+/* ===== 轮播 =====
+   所有 slide 绝对定位堆叠，靠 opacity 切换（原因见 HeroCarousel.jsx 顶部注释）。
+   父层只需要定高 + overflow:hidden，不需要任何 .slick-* 类名。 */
+.hero-carousel {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 400px;
+  overflow: hidden;
+  background: #f2f2f2;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+.hero-slide.is-active {
+  opacity: 1;
+  pointer-events: auto;
+}
+.hero-slide > a,
+.hero-slide > div {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-img {
+  display: block;
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  background: #f2f2f2;
+}
+
+/* 文案压在图上：从左侧渐隐的黑底，保证任意图片都能读 */
+.hero-caption {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 72px;
+  color: #fff;
+  background: linear-gradient(90deg, rgb(0 0 0 / 62%) 0%, rgb(0 0 0 / 28%) 42%, transparent 72%);
+  pointer-events: none;
+}
+.hero-kicker {
+  font-size: 13px;
+  letter-spacing: 4px;
+  color: #ff6b6b;
+}
+.hero-caption strong {
+  font-size: 40px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  line-height: 1.2;
+}
+
+.hero-empty {
+  height: 400px;
+  display: grid;
+  place-items: center;
+  background: #fafafa;
+}
+
+/* 左右箭头 */
+.hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 56px;
+  border: 0;
+  background: rgb(0 0 0 / 32%);
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+  z-index: 5;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.hero-carousel:hover .hero-arrow {
+  opacity: 1;
+}
+.hero-arrow:hover {
+  background: rgb(0 0 0 / 55%);
+}
+.hero-arrow.left {
+  left: 0;
+}
+.hero-arrow.right {
+  right: 0;
+}
+
+/* 底部圆点：默认小圆点，激活拉长成胶囊并染品牌红 */
+.hero-dots {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 16px;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  pointer-events: none;
+}
+.hero-dots button {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 55%);
+  cursor: pointer;
+  pointer-events: auto;
+  transition: width 0.25s, background 0.25s;
+}
+.hero-dots button.is-active {
+  width: 18px;
+  border-radius: 4px;
+  background: var(--brand);
+}
+
+.hero-pager {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  font-size: 12px;
+  color: rgb(255 255 255 / 70%);
+  font-variant-numeric: tabular-nums;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* ===== 商品区标题 ===== */
+.sec {
+  margin-top: 34px;
+}
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.sec-head h2 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--text);
+}
+.sec-sub {
+  font-size: 12px;
+  color: var(--text-3);
+}
+.sec-more {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--text-3);
+}
+.sec-more:hover {
+  color: var(--brand);
+}
+
+/* 封面兜底块 */
+.gcard-img-empty {
+  display: grid;
+  place-items: center;
+  background: #f2f2f2;
+  color: #bbb;
+  font-size: 12px;
+}

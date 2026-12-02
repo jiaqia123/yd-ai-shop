@@ -1,0 +1,284 @@
+/* 详情页：左大图 + 右信息；下面是详情正文 */
+
+.detail {
+  display: flex;
+  gap: 40px;
+  background: #fff;
+  padding: 24px;
+  align-items: flex-start;
+}
+
+/* ===== 左：大图 ===== */
+.detail-media {
+  flex: 0 0 500px;
+  max-width: 500px;
+  aspect-ratio: 1 / 1;
+  background: #f7f7f7;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.detail-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ===== 右：信息 ===== */
+.detail-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.detail-cat {
+  align-self: flex-start;
+  font-size: 12px;
+  color: var(--text-3);
+  border: 1px solid var(--line);
+  padding: 2px 8px;
+  border-radius: 2px;
+}
+
+.detail-info h1 {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.4;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.detail-desc {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.6;
+}
+
+/* 价格块：浅灰底一条，和效果图一致 */
+.detail-price {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  background: #fafafa;
+  padding: 14px 16px;
+  margin-top: 2px;
+}
+.detail-price .label {
+  font-size: 13px;
+  color: var(--text-3);
+}
+.detail-price .price.big {
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1;
+}
+.detail-price .price.big .yen {
+  font-size: 18px;
+}
+.detail-price .range {
+  font-size: 12px;
+  color: var(--text-3);
+}
+.detail-price .sold {
+  margin-left: auto;
+}
+
+/* ===== 规格 ===== */
+.spec-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 34px;
+}
+.spec-label {
+  flex: 0 0 44px;
+  font-size: 13px;
+  color: var(--text-3);
+}
+.spec-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.spec-chip {
+  min-width: 46px;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid #e2e2e2;
+  background: #fff;
+  color: var(--text);
+  font-size: 13px;
+  border-radius: 2px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.spec-chip:hover:not(:disabled) {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+.spec-chip.active {
+  border-color: var(--brand);
+  color: var(--brand);
+  background: var(--brand-soft);
+  font-weight: 500;
+}
+/* 没有对应 SKU 的组合：灰掉 + 删除线，比"点了报错"友好 */
+.spec-chip:disabled {
+  color: #ccc;
+  border-color: #eee;
+  background: #fafafa;
+  cursor: not-allowed;
+  text-decoration: line-through;
+}
+
+/* ===== 数量 ===== */
+.qty-box {
+  display: flex;
+  height: 32px;
+  border: 1px solid #e2e2e2;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.qty-box button {
+  width: 32px;
+  border: 0;
+  background: #fafafa;
+  color: var(--text-2);
+  cursor: pointer;
+  font-size: 12px;
+  display: grid;
+  place-items: center;
+}
+.qty-box button:hover:not(:disabled) {
+  color: var(--brand);
+}
+.qty-box button:disabled {
+  color: #d9d9d9;
+  cursor: not-allowed;
+}
+.qty-box input {
+  width: 52px;
+  border: 0;
+  border-inline: 1px solid #e2e2e2;
+  text-align: center;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text);
+  outline: none;
+  font-variant-numeric: tabular-nums;
+}
+.stock-hint {
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+/* ===== 操作按钮 ===== */
+.detail-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 8px;
+}
+.btn-cart,
+.btn-buy {
+  flex: 1 1 0;
+  height: 48px;
+  border-radius: 2px;
+  font-size: 16px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.btn-cart {
+  border: 1px solid var(--brand);
+  background: var(--brand);
+  color: #fff;
+}
+.btn-cart:hover:not(:disabled) {
+  background: var(--brand-dark);
+  border-color: var(--brand-dark);
+}
+.btn-buy {
+  border: 1px solid var(--brand);
+  background: #fff;
+  color: var(--brand);
+}
+.btn-buy:hover:not(:disabled) {
+  background: var(--brand-soft);
+}
+.btn-cart:disabled,
+.btn-buy:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.detail-tip {
+  font-size: 12px;
+  color: var(--text-3);
+  margin-top: 2px;
+}
+
+/* ===== 详情正文 ===== */
+.detail-desc-block {
+  background: #fff;
+  margin-top: 16px;
+  padding: 24px;
+}
+.detail-desc-block h2 {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 600;
+  padding-left: 10px;
+  border-left: 3px solid var(--brand);
+  line-height: 1.2;
+}
+.detail-desc-block p {
+  margin: 0;
+  color: var(--text-2);
+  line-height: 1.9;
+  font-size: 13px;
+  white-space: pre-wrap;
+}
+.detail-desc-img {
+  margin-top: 18px;
+  max-width: 720px;
+  width: 100%;
+  border-radius: 2px;
+}
+
+@media (max-width: 900px) {
+  .detail {
+    flex-direction: column;
+  }
+  .detail-media {
+    flex: none;
+    width: 100%;
+    max-width: none;
+  }
+}
+
+/* 收藏按钮：和两个主按钮同高，描边弱化，收藏后变实心红 */
+.detail-actions .btn-fav {
+  height: 46px;
+  padding: 0 20px;
+  border: 1px solid #ddd;
+  background: #fff;
+  color: var(--text-2);
+  font-family: inherit;
+  font-size: 14px;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: color 0.18s, border-color 0.18s, background 0.18s;
+}
+.detail-actions .btn-fav:hover {
+  color: var(--brand);
+  border-color: var(--brand);
+}
+.detail-actions .btn-fav.on {
+  color: var(--brand);
+  border-color: var(--brand);
+  background: var(--brand-soft);
+}

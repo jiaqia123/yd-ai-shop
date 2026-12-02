@@ -1,0 +1,114 @@
+/* 登录 / 注册：左红块 + 右表单，整体一张白卡居中 */
+
+.auth-card {
+  display: flex;
+  width: 100%;
+  max-width: 760px;
+  margin: 48px auto 60px;
+  background: #fff;
+  box-shadow: 0 2px 16px rgb(0 0 0 / 5%);
+  min-height: 420px;
+}
+
+.auth-side {
+  flex: 0 0 46%;
+  background: var(--brand);
+  color: #fff;
+  padding: 46px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.auth-side h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+.auth-side p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.9;
+  color: rgb(255 255 255 / 82%);
+}
+
+.auth-form {
+  flex: 1 1 auto;
+  padding: 40px 40px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.auth-form h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* 输入框：直角、浅灰边，和整体风格一致 */
+.auth-form .ant-input,
+.auth-form .ant-input-affix-wrapper {
+  border-radius: 2px;
+  border-color: #e2e2e2;
+  padding-block: 9px;
+}
+.auth-form .ant-input-affix-wrapper .ant-input {
+  padding-block: 0;
+}
+
+.auth-alert {
+  background: #fff8e6;
+  border: 1px solid #ffe1a8;
+  color: #a56a00;
+  font-size: 12px;
+  padding: 8px 12px;
+  border-radius: 2px;
+}
+
+.auth-submit {
+  height: 42px;
+  margin-top: 4px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 15px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.auth-submit:hover:not(:disabled) {
+  background: var(--brand-dark);
+}
+.auth-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.auth-foot {
+  text-align: center;
+  font-size: 12px;
+  color: var(--text-3);
+  margin-top: 2px;
+}
+.auth-foot a {
+  color: var(--brand);
+  margin-left: 4px;
+}
+.auth-foot a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 720px) {
+  .auth-card {
+    flex-direction: column;
+    margin-top: 20px;
+  }
+  .auth-side {
+    flex: none;
+    padding: 26px 24px;
+  }
+  .auth-form {
+    padding: 26px 24px;
+  }
+}

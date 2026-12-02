@@ -1,0 +1,89 @@
+/* 全局样式。antd 负责组件，这里只放：页面底色、几个工具类、数字滚动。 */
+:root {
+  --brand: #ff6b35;
+  --text: #1f2329;
+  --text-2: #646a73;
+  --text-3: #8f959e;
+  --line: #e5e6eb;
+  --bg: #f6f7f9;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", system-ui,
+    sans-serif;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== 工具类 ===== */
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.muted {
+  color: var(--text-3);
+}
+.nowrap {
+  white-space: nowrap;
+}
+.page-tip {
+  color: var(--text-3);
+  font-size: 12px;
+}
+
+/* 表格里的长文本：单行/两行，超出省略 */
+.ellipsis-1 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ellipsis-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ===== 数字滚动（里程表） =====
+   每个数字位是一列 0-9（两轮共 20 格），靠 translateY 滚到目标数字。
+   格子高度必须和 .roll-col 的可见高度严格相等（都是 1.15em），
+   否则滚到位后数字会骑在格线上，看着像错位。 */
+.roll-num {
+  display: inline-flex;
+  align-items: flex-start;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.roll-col {
+  display: block;
+  overflow: hidden;
+  height: 1.15em;
+  line-height: 1.15;
+}
+.roll-reel {
+  display: block;
+  transform: translateY(calc(var(--pos, 0) * -1.15em));
+  transition: transform 0.9s cubic-bezier(0.22, 0.72, 0.24, 1);
+}
+.roll-reel > i {
+  display: block;
+  height: 1.15em;
+  line-height: 1.15;
+  font-style: normal;
+  text-align: center;
+}
+.roll-fix {
+  line-height: 1.15;
+}

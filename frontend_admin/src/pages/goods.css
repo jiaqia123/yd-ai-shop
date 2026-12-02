@@ -1,0 +1,36 @@
+/* 商品封面：上传区做成固定方形，未上传时是个虚框 */
+.goods-cover {
+  width: 108px;
+  height: 108px;
+  border: 1px dashed #d9dbe0;
+  border-radius: 8px;
+  overflow: hidden;
+  cursor: pointer;
+  background: #fafbfc;
+  transition: border-color 0.15s;
+}
+.goods-cover:hover {
+  border-color: var(--brand);
+}
+.goods-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.goods-cover-empty {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  gap: 2px;
+  color: var(--text-3);
+  font-size: 12px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+/* SKU 表格贴着弹窗边缘时不要双线 */
+.ant-modal-body .ant-table-wrapper {
+  margin-top: 4px;
+}

@@ -1,0 +1,24 @@
+/* 订单号：一串等宽数字 + 下划线感，扫列表时眼睛能对齐 */
+.order-no {
+  color: var(--text-2);
+  letter-spacing: 0.2px;
+  border-bottom: 1px dashed transparent;
+}
+.ant-table-row:hover .order-no {
+  color: var(--brand);
+  border-bottom-color: var(--brand);
+}
+
+/* 抽屉里：描述表 → 明细表 → 说明，三段之间的呼吸靠这里统一给 */
+.ant-drawer-body .ant-descriptions {
+  margin-bottom: 4px;
+}
+.ant-drawer-body .ant-table-wrapper {
+  margin-bottom: 4px;
+}
+
+/* 建单弹窗里「商品明细」一行有三列（商品 / 规格 / 数量），
+   窄屏时允许换行，不然数量框会被挤出可视区 */
+.ant-modal-body .ant-space {
+  flex-wrap: wrap;
+}

@@ -1,0 +1,313 @@
+/* 结算页 / 支付页共用
+   两页都是「左内容 + 右侧结算栏」的电商经典布局，样式放在一起。 */
+
+.checkout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 14px;
+  align-items: start;
+  margin-bottom: 40px;
+}
+
+/* ===== 地址块 ===== */
+.ck-addr-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ck-addr {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 10px 14px;
+  cursor: pointer;
+  transition: border-color 0.16s, background 0.16s;
+}
+.ck-addr:hover {
+  border-color: #d8d8d8;
+}
+.ck-addr.on {
+  border-color: var(--brand);
+  background: #fffdfd;
+}
+.ck-addr .dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 1px solid #ccc;
+  margin-top: 3px;
+  flex: 0 0 auto;
+  position: relative;
+}
+.ck-addr.on .dot {
+  border-color: var(--brand);
+}
+.ck-addr.on .dot::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+.ck-addr-main {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+.ck-addr-main b {
+  color: var(--text);
+  font-size: 14px;
+  margin-right: 8px;
+}
+.ck-addr-empty {
+  border: 1px dashed #d9d9d9;
+  border-radius: 2px;
+  padding: 20px;
+  text-align: center;
+  color: var(--text-3);
+  font-size: 13px;
+}
+
+/* ===== 商品清单 ===== */
+.ck-items {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.ck-items th,
+.ck-items td {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+.ck-items th {
+  font-weight: 400;
+  color: var(--text-3);
+  background: #fafafa;
+}
+.ck-items .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.ck-items .goods-cell {
+  display: flex;
+  gap: 10px;
+}
+.ck-items .goods-cell img,
+.ck-items .goods-cell .ph {
+  width: 56px;
+  height: 56px;
+  object-fit: cover;
+  background: #f2f2f2;
+  border-radius: 2px;
+  flex: 0 0 auto;
+}
+.ck-items .goods-cell .ph {
+  display: grid;
+  place-items: center;
+  color: #bbb;
+  font-size: 11px;
+}
+.ck-items .spec {
+  color: var(--text-3);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+/* ===== 右侧结算栏 ===== */
+.ck-side {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  position: sticky;
+  top: 12px;
+}
+.ck-side h3 {
+  margin: 0 0 14px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.ck-line {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--text-2);
+  padding: 7px 0;
+}
+.ck-line.total {
+  border-top: 1px solid var(--line);
+  margin-top: 6px;
+  padding-top: 14px;
+  align-items: baseline;
+  font-size: 14px;
+  color: var(--text);
+}
+.ck-line.total em {
+  font-style: normal;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+}
+.ck-submit {
+  width: 100%;
+  height: 44px;
+  margin-top: 16px;
+  border: 0;
+  border-radius: 2px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 16px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.ck-submit:hover {
+  background: var(--brand-dark);
+}
+.ck-submit:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+.ck-hint {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--text-3);
+  line-height: 1.6;
+}
+
+/* ===== 支付页 ===== */
+.pay-box {
+  max-width: 640px;
+  margin: 26px auto 60px;
+}
+.pay-head {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.pay-head .amt {
+  margin-left: auto;
+  text-align: right;
+  font-size: 12px;
+  color: var(--text-3);
+}
+.pay-head .amt em {
+  display: block;
+  font-style: normal;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--brand);
+  font-variant-numeric: tabular-nums;
+}
+.pay-method {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-top: 14px;
+}
+.pay-method h3 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.pay-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 6px;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+/* 选中的支付方式：红边框 + 右上角小勾 */
+.pay-option.on {
+  border-color: var(--brand);
+  background: #fffdfd;
+}
+.pay-option.on::after {
+  content: "✓";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  width: 22px;
+  height: 22px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 13px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 0 6px 0 6px;
+}
+/* 支付方式左侧圆图标：余额是 ¥，支付宝是「支」（品牌蓝） */
+.pay-ico {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  color: var(--brand);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  flex: 0 0 auto;
+}
+.pay-ico-alipay {
+  background: #e8f1ff;
+  color: #1677ff;
+}
+.pay-option .info {
+  line-height: 1.6;
+}
+.pay-option .info b {
+  font-size: 14px;
+}
+.pay-status {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 40px 20px;
+  text-align: center;
+}
+.pay-status .icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--brand-soft);
+  color: var(--brand);
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  margin: 0 auto 14px;
+}
+.pay-status h2 {
+  margin: 0 0 8px;
+  font-size: 20px;
+}
+.pay-status p {
+  margin: 0 0 20px;
+  color: var(--text-3);
+  font-size: 13px;
+}
+.pay-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+@media (max-width: 860px) {
+  .checkout {
+    grid-template-columns: 1fr;
+  }
+  .ck-side {
+    position: static;
+  }
+}

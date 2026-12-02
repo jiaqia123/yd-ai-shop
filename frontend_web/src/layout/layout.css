@@ -1,0 +1,323 @@
+/* 商城外壳：顶部黑条 + 头部 + 红色导航条 + 内容区 + 页脚
+   尺寸对照效果图：header 96px、导航 44px、内容宽 1200px */
+
+.web-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ===== 1. 顶部深色条 ===== */
+.topbar {
+  background: var(--ink);
+  color: #bfbfbf;
+  font-size: 12px;
+  line-height: 32px;
+}
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.topbar-brand {
+  color: #fff;
+  letter-spacing: 0.3px;
+}
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.topbar-right a,
+.topbar-link,
+.topbar-user {
+  color: #bfbfbf;
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  display: inline-flex;
+  align-items: center;
+}
+.topbar-right a:hover,
+.topbar-link:hover,
+.topbar-user:hover {
+  color: #fff;
+}
+
+/* 管理员专属：前台顶栏的「运营后台」入口。
+   否则管理员逛商城时完全找不到回后台的路（前后台是两个应用，没有共用导航）。 */
+.topbar-right .topbar-admin {
+  color: #ffb08a;
+  font-weight: 600;
+}
+.topbar-right .topbar-admin:hover {
+  color: #fff;
+}
+
+/* ===== 2. 头部 ===== */
+.site-head {
+  background: #fff;
+}
+.head-inner {
+  height: 96px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+.brand-logo {
+  width: 60px;
+  height: 60px;
+  border-radius: 4px;
+  background: var(--brand);
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  letter-spacing: 1px;
+}
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.brand-text strong {
+  font-size: 24px;
+  line-height: 1;
+  color: var(--brand);
+  letter-spacing: 0.5px;
+}
+.brand-text em {
+  font-style: normal;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+/* 搜索：红框 + 红按钮，输入区无边框 */
+.head-search {
+  flex: 1 1 auto;
+  max-width: 560px;
+}
+.search-box {
+  display: flex;
+  height: 40px;
+  border: 2px solid var(--brand);
+  border-radius: 2px;
+  overflow: hidden;
+  background: #fff;
+}
+.search-box .ant-input-affix-wrapper {
+  border: 0;
+  box-shadow: none;
+  padding-inline: 12px;
+  background: transparent;
+}
+.search-box .ant-input {
+  font-size: 14px;
+}
+.search-box .ant-input-affix-wrapper-focused {
+  box-shadow: none;
+}
+.search-btn {
+  border: 0;
+  background: var(--brand);
+  color: #fff;
+  font-size: 15px;
+  padding: 0 26px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: inherit;
+  white-space: nowrap;
+}
+.search-btn:hover {
+  background: var(--brand-dark);
+}
+
+.hot-words {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+  padding-left: 2px;
+}
+.hot-words button {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: 12px;
+  color: var(--text-2);
+  cursor: pointer;
+  font-family: inherit;
+}
+.hot-words button:hover {
+  color: var(--brand);
+}
+
+/* 购物车入口：白底红字红边，右上角红点角标 */
+.cart-btn {
+  position: relative;
+  flex: 0 0 auto;
+  height: 40px;
+  padding: 0 22px;
+  border: 1px solid #e3c4c3;
+  border-radius: 2px;
+  color: var(--brand);
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+}
+.cart-btn:hover {
+  background: var(--brand-soft);
+}
+.cart-btn .cart-badge {
+  margin-left: 2px;
+}
+.cart-btn .ant-badge-count {
+  background: var(--brand);
+  box-shadow: none;
+}
+
+/* ===== 3. 导航条 ===== */
+.site-nav {
+  background: #fff;
+  border-bottom: 2px solid var(--brand);
+}
+.nav-inner {
+  display: flex;
+  align-items: stretch;
+  height: 44px;
+}
+
+.nav-all {
+  position: relative;
+  flex: 0 0 220px;
+}
+.nav-all-btn {
+  display: block;
+  height: 100%;
+  background: var(--brand);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: center;
+  line-height: 44px;
+  cursor: default;
+}
+/* 全部分类浮层：hover 才展开，鼠标移到按钮上立刻出现 */
+.nav-all-flyout {
+  position: absolute;
+  top: 44px;
+  left: 0;
+  width: 220px;
+  background: var(--sidebar);
+  z-index: 30;
+  display: none;
+  max-height: 520px;
+  overflow: auto;
+  box-shadow: 0 8px 20px rgb(0 0 0 / 18%);
+}
+.nav-all:hover .nav-all-flyout {
+  display: block;
+}
+
+.allcat-item {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgb(255 255 255 / 6%);
+}
+.allcat-item:hover {
+  background: var(--sidebar-hover);
+}
+.allcat-top {
+  display: block;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.allcat-subs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+.allcat-subs a {
+  font-size: 12px;
+  color: #9d9d9d;
+}
+.allcat-subs a:hover {
+  color: #fff;
+}
+.allcat-empty {
+  padding: 16px;
+  color: #9d9d9d;
+  font-size: 12px;
+}
+
+.nav-links {
+  display: flex;
+  align-items: stretch;
+  gap: 4px;
+  margin-left: 8px;
+  overflow: hidden;
+}
+.nav-links a {
+  padding: 0 22px;
+  display: inline-flex;
+  align-items: center;
+  font-size: 15px;
+  color: var(--text);
+  white-space: nowrap;
+}
+.nav-links a:hover {
+  color: var(--brand);
+}
+.nav-links a.active {
+  color: var(--brand);
+  font-weight: 600;
+}
+
+/* ===== 内容区 ===== */
+.web-main {
+  flex: 1 0 auto;
+  padding-bottom: 40px;
+}
+
+.web-footer {
+  border-top: 1px solid var(--line);
+  background: #fff;
+}
+.web-footer .wrap {
+  display: flex;
+  justify-content: space-between;
+  padding-block: 18px;
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+/* 面包屑：各页共用 */
+.crumb {
+  padding: 14px 0;
+  font-size: 13px;
+  color: var(--text-3);
+}
+.crumb a:hover {
+  color: var(--brand);
+}
+.crumb .sep {
+  margin: 0 6px;
+}
+.crumb .cur {
+  color: var(--text-2);
+}

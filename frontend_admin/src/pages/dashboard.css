@@ -1,0 +1,330 @@
+/* 看板：指标卡、手写柱状图、待办、热销。antd 出外壳，图表用 div 自己画。 */
+
+.dash-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 13px;
+}
+.dash-head .today {
+  font-weight: 500;
+}
+.dash-head .spacer {
+  flex: 1;
+}
+.dash-head .stamp {
+  font-size: 12px;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== 五张指标卡 ===== */
+.kpi-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-bottom: 14px;
+}
+@media (max-width: 1200px) {
+  .kpi-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  .kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.kpi-card :where(.ant-card-body) {
+  padding: 14px 16px 13px;
+}
+.kpi-k {
+  font-size: 12px;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.kpi-v {
+  margin-top: 7px;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.4px;
+  display: flex;
+  align-items: flex-end;
+  min-width: 0;
+}
+/* 金额里的 ¥ 比数字小一号，否则视觉重心全在符号上 */
+.kpi-cur {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text-2);
+  margin-right: 1px;
+  line-height: 1.4;
+  padding-bottom: 2px;
+}
+.kpi-d {
+  margin-top: 7px;
+  font-size: 12px;
+  color: var(--text-3);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* 涨红跌绿是 A 股习惯 */
+.kpi-d .up {
+  color: #f53f3f;
+}
+.kpi-d .down {
+  color: #00b42a;
+}
+
+/* ===== 主区 / 副区 ===== */
+.dash-main,
+.dash-sub {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: minmax(0, 2.1fr) minmax(260px, 1fr);
+  align-items: start;
+  margin-bottom: 14px;
+}
+@media (max-width: 1100px) {
+  .dash-main,
+  .dash-sub {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.dash-sub {
+  margin-bottom: 0;
+}
+
+/* ===== 柱状图 =====
+   网格线、Y 轴刻度、柱子共用同一套 bottom 百分比，所以永远对齐 */
+.chart {
+  position: relative;
+  height: 272px;
+  padding: 18px 18px 0 52px;
+}
+.chart-grid {
+  position: absolute;
+  left: 52px;
+  right: 18px;
+  top: 18px;
+  bottom: 52px;
+}
+.chart-grid i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  border-top: 1px dashed #eef0f3;
+}
+.chart-grid i.base {
+  border-top: 1px solid var(--line);
+}
+.chart-y {
+  position: absolute;
+  left: 0;
+  bottom: 52px;
+  top: 18px;
+  width: 44px;
+}
+.chart-y span {
+  position: absolute;
+  right: 10px;
+  font-size: 11px;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+  transform: translateY(50%);
+}
+.chart-cols {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  padding-bottom: 52px;
+}
+.chart-col {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+.chart-barwrap {
+  position: relative;
+  flex: 1;
+  cursor: default;
+}
+.chart-bar {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 62%;
+  max-width: 46px;
+  min-width: 5px;
+  background: var(--brand);
+  border-radius: 3px 3px 0 0;
+  transition: background 0.15s;
+}
+/* 当天没有成交：留一条 2px 的浅色底，表示"这天在轴上，只是没卖出去" */
+.chart-bar.zero {
+  background: #e9ebef;
+  border-radius: 1px;
+}
+.chart-col:hover .chart-bar {
+  background: #e85d2a;
+}
+.chart-col:hover .chart-bar.zero {
+  background: #dfe2e7;
+}
+.chart-x {
+  height: 22px;
+  line-height: 22px;
+  margin-top: 8px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  /* 30 天视图里每根柱子只有 20 多 px 宽，日期文字比它宽：
+     这里必须允许溢出，否则会显示成 "10-…" */
+  overflow: visible;
+}
+.chart-empty {
+  position: absolute;
+  left: 52px;
+  right: 18px;
+  top: 18px;
+  bottom: 52px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.78);
+  color: var(--text-3);
+  font-size: 13px;
+}
+.chart-foot {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--text-3);
+}
+.chart-foot b {
+  color: var(--text);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.chart-foot .spacer {
+  flex: 1;
+}
+
+/* ===== 待办 ===== */
+.todo-list {
+  padding: 6px;
+}
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 10px;
+  border-radius: 6px;
+  color: var(--text);
+}
+.todo-item:hover {
+  background: #fafbfc;
+  text-decoration: none;
+  color: var(--text);
+}
+.todo-item + .todo-item {
+  border-top: 1px dashed #f0f1f4;
+}
+.todo-item .k {
+  font-size: 13px;
+}
+.todo-item .hint {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  color: var(--text-3);
+}
+.todo-item .v {
+  margin-left: auto;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-3);
+  font-variant-numeric: tabular-nums;
+}
+/* 有活儿要干才标红：全是大红数字反而没有重点 */
+.todo-item .v.on {
+  color: #f53f3f;
+}
+
+/* ===== 热销榜 ===== */
+.top-list {
+  padding: 4px 16px 12px;
+}
+.top-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 0;
+}
+.top-row + .top-row {
+  border-top: 1px dashed #f0f1f4;
+}
+.top-rank {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  background: #f2f3f5;
+  color: var(--text-2);
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.top-rank.top1 {
+  background: #fff2ec;
+  color: var(--brand);
+}
+.top-main {
+  flex: 1;
+  min-width: 0;
+}
+.top-name {
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.top-track {
+  height: 3px;
+  margin-top: 6px;
+  background: #f2f3f5;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.top-track i {
+  display: block;
+  height: 100%;
+  background: var(--brand);
+  border-radius: 2px;
+}
+.top-num {
+  text-align: right;
+  font-size: 12px;
+  color: var(--text-3);
+  white-space: nowrap;
+}
+.top-num b {
+  color: var(--text);
+  font-weight: 600;
+}

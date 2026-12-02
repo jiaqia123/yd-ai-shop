@@ -1,0 +1,207 @@
+/* 购物车：表格式列表 + 底部结算条 */
+
+.cart-empty {
+  background: #fff;
+  padding: 60px 0 70px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.cart-alert {
+  background: #fff8e6;
+  border: 1px solid #ffe1a8;
+  color: #a56a00;
+  font-size: 13px;
+  padding: 10px 16px;
+  margin-bottom: 12px;
+  border-radius: 2px;
+}
+
+/* ===== 表格 ===== */
+.cart-table {
+  background: #fff;
+}
+
+.cart-head,
+.cart-row {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr) 130px 150px 80px;
+  align-items: center;
+  gap: 8px;
+}
+
+.cart-head {
+  height: 46px;
+  padding: 0 20px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--text-3);
+}
+.cart-head .c-goods {
+  padding-left: 4px;
+}
+.cart-head .c-price,
+.cart-head .c-qty,
+.cart-head .c-act {
+  text-align: center;
+}
+
+.cart-row {
+  padding: 18px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.cart-row:last-child {
+  border-bottom: 0;
+}
+.cart-row.invalid {
+  background: #fcfcfc;
+}
+.cart-row.invalid .cart-name,
+.cart-row.invalid .c-price {
+  color: #bbb;
+}
+
+.c-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-2);
+}
+
+/* 商品格：缩略图 + 文字 */
+.c-goods {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+.cart-thumb {
+  flex: 0 0 74px;
+  width: 74px;
+  height: 74px;
+  background: #f4f4f4;
+  overflow: hidden;
+  border-radius: 2px;
+}
+.cart-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.thumb-empty {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: 11px;
+  color: #bbb;
+}
+.cart-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.cart-name {
+  font-size: 14px;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cart-name:hover {
+  color: var(--brand);
+}
+.cart-spec {
+  font-size: 12px;
+  color: var(--text-3);
+}
+.cart-warn {
+  font-size: 12px;
+  color: #fa8c16;
+}
+.cart-invalid {
+  font-size: 12px;
+  color: var(--brand);
+}
+
+.c-price {
+  text-align: center;
+  font-size: 15px;
+}
+
+.c-qty {
+  display: flex;
+  justify-content: center;
+}
+
+.c-act {
+  text-align: center;
+}
+.cart-del {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: 13px;
+  color: var(--text-3);
+  cursor: pointer;
+  font-family: inherit;
+}
+.cart-del:hover {
+  color: var(--brand);
+}
+
+/* ===== 底部结算条 ===== */
+.cart-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #fff;
+  margin-top: 14px;
+  padding: 0 0 0 20px;
+  height: 64px;
+  border: 1px solid var(--line);
+}
+.bar-sum {
+  margin-left: auto;
+  font-size: 13px;
+  color: var(--text-2);
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+.bar-sum b {
+  color: var(--brand);
+  font-weight: 600;
+  padding: 0 2px;
+}
+.bar-amount {
+  font-size: 24px;
+  margin-left: 4px;
+}
+.bar-amount .yen {
+  font-size: 15px;
+}
+.btn-checkout {
+  height: 100%;
+  width: 190px;
+  border: 0;
+  background: var(--brand);
+  color: #fff;
+  font-size: 17px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.btn-checkout:hover {
+  background: var(--brand-dark);
+}
+
+/* 购物车里的数量框沿用详情页那套，这里只放宽一点 */
+.cart-row .qty-box {
+  height: 30px;
+}
+.cart-row .qty-box input {
+  width: 46px;
+}

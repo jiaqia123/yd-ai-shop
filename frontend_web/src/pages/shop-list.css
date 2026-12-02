@@ -1,0 +1,90 @@
+/* 列表页：面包屑 + 筛选条 + 商品网格 + 分页 */
+
+.filter-panel {
+  background: #fff;
+  padding: 12px 20px 4px;
+  margin-bottom: 16px;
+}
+
+.filter-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px dashed #f2f2f2;
+}
+.filter-row:last-child {
+  border-bottom: 0;
+}
+.filter-clear {
+  padding-top: 2px;
+}
+
+.filter-label {
+  flex: 0 0 52px;
+  color: var(--text-3);
+  font-size: 13px;
+  line-height: 30px;
+}
+
+.filter-opts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex: 1 1 auto;
+}
+
+/* 筛选按钮：默认灰框，选中红框红字淡红底 */
+.chip {
+  height: 30px;
+  padding: 0 14px;
+  border: 1px solid #e2e2e2;
+  background: #fff;
+  color: #555;
+  font-size: 13px;
+  border-radius: 2px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+  white-space: nowrap;
+}
+.chip:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+.chip.active {
+  border-color: var(--brand);
+  color: var(--brand);
+  background: var(--brand-soft);
+  font-weight: 500;
+}
+
+.link-btn {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--brand);
+  font-size: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  line-height: 30px;
+}
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+/* 列表网格：比首页密一档（效果图里列表页卡片间距更大，这里给一点呼吸） */
+.list-grid {
+  padding-bottom: 4px;
+}
+
+.list-pager {
+  display: flex;
+  justify-content: center;
+  padding: 30px 0 10px;
+}
+
+/* 分页选中项的红底白字在 styles/global.css 里统一处理，这里只管圆角 */
+.list-pager .ant-pagination-item {
+  border-radius: 2px;
+}

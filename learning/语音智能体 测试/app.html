@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>语音最小示例</title>
+</head>
+<body>
+  <button id="start">开始说话</button>
+  <button id="stop" disabled>停止</button>
+  <p>你说：<span id="user"></span></p>
+  <p>回复：<span id="bot"></span></p>
+  <p id="status"></p>
+  <script>
+    let ws, capture, processor, playCtx, playTime = 0, ignoreAudio = false
+    const playingNodes = new Set()
+
+    function resample(input, fromRate) {
+      const ratio = fromRate / 16000
+      const out = new Float32Array(Math.max(1, Math.round(input.length / ratio)))
+      for (let i = 0; i < out.length; i++) {
+        const idx = i * ratio
+        const i0 = Math.floor(idx)
+        const i1 = Math.min(i0 + 1, input.length - 1)
+        out[i] = input[i0] * (1 - (idx - i0)) + input[i1] * (idx - i0)
+      }
+      return out
+    }
+
+    function toBase64(float32) {
+      const pcm = new Int16Array(float32.length)
+      for (let i = 0; i < float32.length; i++) {
+        const s = Math.max(-1, Math.min(1, float32[i]))
+        pcm[i] = s < 0 ? s * 0x8000 : s * 0x7fff
+      }
+      const bytes = new Uint8Array(pcm.buffer)
+      let binary = ''
+      for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i])
+      return btoa(binary)
+    }
+
+    function stopPlayback() {
+      playingNodes.forEach((node) => {
+        try { node.stop() } catch (e) { /* 已经停了 */ }
+      })
+      playingNodes.clear()
+      if (playCtx) playTime = playCtx.currentTime
+    }
+
+    function play(b64) {
+      if (ignoreAudio) return
+      if (playCtx.state === 'suspended') playCtx.resume()
+      const binary = atob(b64)
+      const bytes = new Uint8Array(binary.length)
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i)
+      const samples = Math.floor(bytes.length / 2)
+      const pcm = new Int16Array(samples)
+      for (let i = 0; i < samples; i++) pcm[i] = bytes[i * 2] | (bytes[i * 2 + 1] << 8)
+      const float32 = new Float32Array(samples)
+      for (let i = 0; i < samples; i++) float32[i] = pcm[i] / 32768
+      const buffer = playCtx.createBuffer(1, float32.length, 24000)
+      buffer.copyToChannel(float32, 0)
+      const node = playCtx.createBufferSource()
+      node.buffer = buffer
+      node.connect(playCtx.destination)
+      node.onended = () => playingNodes.delete(node)
+      const startAt = Math.max(playCtx.currentTime, playTime)
+      playingNodes.add(node)
+      node.start(startAt)
+      playTime = startAt + buffer.duration
+    }
+
+    document.getElementById('start').onclick = async () => {
+      document.getElementById('user').textContent = ''
+      document.getElementById('bot').textContent = ''
+      document.getElementById('status').textContent = '连接中'
+      playCtx = new AudioContext({ sampleRate: 24000 })
+      playTime = 0
+      ws = new WebSocket('ws://127.0.0.1:8766')
+      ws.onmessage = (ev) => {
+        const msg = JSON.parse(ev.data)
+        if (msg.type === 'ready') document.getElementById('status').textContent = '请说话'
+        if (msg.type === 'cut') {
+          ignoreAudio = true
+          stopPlayback()
+          document.getElementById('status').textContent = '已打断，请继续说'
+        }
+        if (msg.type === 'listen') {
+          ignoreAudio = false
+          document.getElementById('bot').textContent = ''
+        }
+        if (msg.type === 'user') {
+          document.getElementById('user').textContent = msg.text
+          document.getElementById('bot').textContent = ''
+        }
+        if (msg.type === 'bot' && !ignoreAudio) document.getElementById('bot').textContent += msg.text
+        if (msg.type === 'audio' && !ignoreAudio) {
+          document.getElementById('status').textContent = '正在播报'
+          play(msg.data)
+        }
+        if (msg.type === 'error') document.getElementById('status').textContent = msg.message
+      }
+      await new Promise((resolve) => { ws.onopen = resolve })
+
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 },
+      })
+      capture = new AudioContext()
+      const source = capture.createMediaStreamSource(stream)
+      processor = capture.createScriptProcessor(4096, 1, 1)
+      const silent = capture.createGain()
+      silent.gain.value = 0
+      source.connect(processor)
+      processor.connect(silent)
+      silent.connect(capture.destination)
+      processor.onaudioprocess = (ev) => {
+        if (ws.readyState !== WebSocket.OPEN) return
+        const input = ev.inputBuffer.getChannelData(0)
+        let sum = 0
+        for (let i = 0; i < input.length; i++) sum += input[i] * input[i]
+        const energy = Math.sqrt(sum / input.length)
+        const playing = playCtx && playCtx.currentTime < playTime
+        if (playing && energy < 0.055) return
+        if (playing) {
+          ignoreAudio = true
+          stopPlayback()
+          ws.send(JSON.stringify({ type: 'interrupt' }))
+        }
+        const audio = toBase64(resample(input, capture.sampleRate))
+        ws.send(JSON.stringify({ type: 'audio', data: audio }))
+      }
+      document.getElementById('start').disabled = true
+      document.getElementById('stop').disabled = false
+    }
+
+    document.getElementById('stop').onclick = () => {
+      processor && processor.disconnect()
+      capture && capture.close()
+      playCtx && playCtx.close()
+      ws && ws.close()
+      document.getElementById('start').disabled = false
+      document.getElementById('stop').disabled = true
+    }
+  </script>
+</body>
+</html>

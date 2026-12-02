@@ -1,0 +1,140 @@
+/* 顶栏：白底 + 下边框，和原生版同一套视觉。
+   height 交给内容撑：主题把 headerHeight 定成 56，一旦菜单折行，
+   第二行就掉到盒子外面、压在正文上（sticky 只给 56px 高的白底）。
+   所以这里换成 min-height，允许顶栏自己长高。 */
+.admin-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 0 16px !important;
+  height: auto !important;
+  min-height: 56px;
+  line-height: 1.4;
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+.admin-logo {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #ff8a4c, #ff6b35);
+  color: #fff;
+  font-weight: 700;
+  font-size: 14px;
+  display: grid;
+  place-items: center;
+}
+
+.admin-title {
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* 菜单吃掉中间空白，右侧动作固定。
+   注意 antd 的横向菜单根节点是 display:block + inline-block 项（不是 flex），
+   所以"不换行"得靠 white-space:nowrap，写 flex-wrap 没用。 */
+.admin-nav {
+  flex: 1 1 auto;
+  min-width: 0;
+  border-bottom: none !important;
+  white-space: nowrap;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.admin-nav::-webkit-scrollbar {
+  height: 0;
+  display: none;
+}
+
+/* 菜单项高度来自 line-height，主题里 itemHeight 只作用于纵向菜单；
+   横向项不显式给 line-height 就只有 18px —— 选中下划线会顶在文字下面而不是顶栏底边。
+   选择器写到 .admin-header .admin-nav > li 这一层，才压得住 antd 的 .ant-menu-horizontal > .ant-menu-item。 */
+.admin-header .admin-nav > .ant-menu-item {
+  height: 54px;
+  line-height: 54px;
+  padding-inline: 10px;
+  font-size: 13px;
+}
+.admin-header .admin-nav > .ant-menu-item .anticon {
+  font-size: 14px;
+  margin-inline-end: 6px;
+}
+
+.admin-actions {
+  flex: none;
+}
+
+.admin-user {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 30px;
+  padding: 0 6px 0 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  max-width: 170px;
+}
+.admin-user:hover {
+  background: #f4f5f7;
+}
+
+.admin-username {
+  font-size: 13px;
+  max-width: 92px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-content {
+  padding: 16px;
+}
+
+/* 窗口装不下一行菜单时（10 项约 1290px）：把整条菜单挪到第二行。
+   菜单在自己盒子里折行是最坏的结果 —— 折出来的行落在 header 盒子外，
+   没有白底、直接压在正文上。这里让它独占一行，header 高度跟着长。 */
+@media (max-width: 1400px) {
+  .admin-header {
+    flex-wrap: wrap;
+    padding-bottom: 4px !important;
+  }
+  .admin-nav {
+    order: 3;
+    flex: 1 0 100%;
+  }
+  .admin-header .admin-nav > .ant-menu-item {
+    height: 44px;
+    line-height: 44px;
+  }
+  .admin-actions {
+    margin-left: auto;
+  }
+}
+
+/* 页面统一结构：标题条 + 内容 */
+.page-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.page-head h2 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0;
+}
+.page-head .spacer {
+  flex: 1;
+}

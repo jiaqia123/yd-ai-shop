@@ -1,0 +1,25 @@
+{
+  "name": "yd-ai-shop-admin",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "云东AI购 · 运营后台（React + Ant Design）",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@ant-design/icons": "5.6.1",
+    "antd": "5.29.3",
+    "axios": "1.20.0",
+    "dayjs": "1.11.19",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "6.30.6"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "6.1.2",
+    "vite": "8.3.4"
+  }
+}
